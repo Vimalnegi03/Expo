@@ -1,187 +1,645 @@
-### Components in expo -: 
+# React Native – Class Notes
 
-- View -: This act as a container.
-   <View> This is text <View>
-   *** The above line will generate an error as Text strings must be rendered within <b>Text component<b>
+# Class 4: Core Components in Expo
 
-- Text -: This component contains the text. All the text must be written inside this 
-    *** Props in Text component -:
-      - numberOfLines -: Basically if the number of lines is 3 . so when the text will be large so after 3 lines will see ... (three dots )
+## 1. View
 
-- Image -: To render image we use image component.It is self closing.Their are three ways in which source can be passed to this tag 
-  ## when you are bringing the image from a network so then you use <Image source={{uri:''}}/> double curly braces please make sure to give height and width 
+- `View` acts as a container in React Native.
+- It is similar to a `div` in web development.
+- It is used to group and organize other components.
 
-  ## Case 2-: When image is stored locally then we make use of require that is provided by Node 
-  <Image source={require('path')}/>
+**Important:** Text strings must always be rendered inside a `Text` component.
 
-  *** One of the best prop that this Image tag have is <b>blurRadius<b> this basically blurs the image
+❌ Incorrect:
+```jsx
+<View>
+  This is text
+</View>
+```
 
-- TextInput -: This component is used to take inputs 
-               It takes <b>placeholder as a prompt<b>
-               <TextInput placeholder="enter your value "/>
-               To change the value here instead of onChange we use <b>onChangeText<b>
-               To change textColor of place holder we can use place holder text color 
-- Pressable -: To create element that we can tap
-               <Pressable>
-                  <Text>
-                     Press Me !
-                  </Text>
-               </Pressable>
-               We have an event over this 
-               In style of this we can have a callback on destructuring we have two option one is hovered another is pressed .
-               Other Pressable events are onLongPress ,onPressIn and onPressOut
-               <b>hitSlop<b>-: This prop basically gives us the area up to what will the pressable event works
+✅ Correct:
+```jsx
+<View>
+  <Text>This is text</Text>
+</View>
+```
 
-- ScrollView -: It is for adding scroll inside our application by default View component is not scrollable .. 
-      It is not recommended to use this for large array
-      To design inner element of this container we use <b>contentContainerStyle<b> It contain the property of flex box 
+## 2. Text
 
-- Button -: Button dont have much customisation
-            It have <b>title<b> as a prop that contain name of button
-            It have a prop color to change color of button
-            and <b>onPress<b> event that basically describe what to do when a button is pressed 
+- The `Text` component is used to display text in React Native.
+- All text content must be wrapped inside this component.
 
-- Switch -: used for toggling
-            It takes a prop 
-            and the event it uses is onValueChange
-            We can also change color using this for this we use a prop known as <b>trackColor<b>
-            <b>thumbColor<b> this prop is used to change the ball point of toggle 
+**Important prop:**
 
-- FlatList -: Helps in rendering in optimised way .. Here we dont need view .. it act as view .The first prop it take is <b>data<b> second thing is <b>keyExtractor<b> renderItem this prop basically allows to render item 
-             <FlatList data={USERS} keyExtractor={(item)=>item.id} 
-    renderItem={({item})=>(
-    <Text>
-      {item.name}
-    </Text>
-    )}/>
-    - The one more prompt that it have is <b>contentContainerStyle<b> this basically controls the style of container  
-   Another we have <b>itemSeparatorComponent<b>
-   basically this one is used for separation among item..
-   <b>horizontal <b>  to arrange data horizontally
+- `numberOfLines`: Limits the number of lines displayed. If the text exceeds the specified number of lines, the remaining text is truncated with `...`.
 
-- KeyboardAvoidingView -: Used when we want keyboard not to come above the ui
-    It takes a prop <b>behavior<b>
+Example:
+```jsx
+<Text numberOfLines={3}>
+  This is a very long text that will be
+  displayed in a maximum of three lines.
+</Text>
+```
 
-- Their is one thing called Platform in react-native that basically tells whether the Platform is android or ios
-behavior takes three values height,position,padding
+## 3. Image
 
-- SafeAreaView -: SafeAreaView doesnt works well with android so we use another package that is <b>ReactNative Safe AreaContext<b> give this one style={{flex:1}} always
+- The `Image` component is used to display images in React Native.
+- It is a self-closing component.
 
+There are two common ways to provide an image source:
 
+**Case 1: Network Images**
 
+When fetching an image from the internet, use the `uri` property.
 
+```jsx
+<Image
+  source={{ uri: 'https://example.com/image.png' }}
+  style={{ width: 200, height: 200 }}
+/>
+```
 
---------------- CLASS 5 -------------------
+**Important:** Always provide height and width when displaying network images.
 
+**Case 2: Local Images**
 
-### The top bar in the mobile screen is known as <b>Status<b> bar and the bar at the bottom(footer) is called navigation bar or Home tab
+When an image is stored locally in your project, use `require()`.
 
-## Useable screen height = Total screen height -( Navbar+ Statusbar)
+```jsx
+<Image
+  source={require('./assets/image.png')}
+  style={{ width: 200, height: 200 }}
+/>
+```
 
-- Safe area view doesnt work on android  thats why we use Safe Area from from Safe Area view context
+**Important props:**
 
-function UnsafeScreen(){
-  return(
-    <View>
-     <Text>This is my mobile number </Text> 
-    </View>
-  )
+- `blurRadius`: Used to blur an image. A higher value produces more blur.
+
+```jsx
+<Image
+  source={require('./assets/image.png')}
+  blurRadius={5}
+  style={{ width: 200, height: 200 }}
+/>
+```
+
+## 4. TextInput
+
+- `TextInput` is used to accept user input.
+- It is similar to an HTML input element.
+
+**Important props:**
+
+- `placeholder`: Displays a prompt inside the input field.
+- `onChangeText`: Callback that receives the updated text whenever the user types.
+- `placeholderTextColor`: Changes the color of the placeholder text.
+
+Example:
+
+```jsx
+<TextInput
+  placeholder="Enter your value"
+  placeholderTextColor="gray"
+  onChangeText={(text) => console.log(text)}
+/>
+```
+
+## 5. Pressable
+
+- `Pressable` is used to create interactive elements that users can tap.
+- It is useful for creating custom buttons and clickable components.
+
+Example:
+
+```jsx
+<Pressable>
+  <Text>Press Me!</Text>
+</Pressable>
+```
+
+**Important events and props:**
+
+- `onPress`: Executes when the user presses the component.
+- `onLongPress`: Executes when the user holds the component.
+- `onPressIn`: Executes when the user initially presses the component.
+- `onPressOut`: Executes when the user releases the component.
+- `hitSlop`: Increases the touchable area around the component.
+
+**Dynamic styling:**
+
+The `style` prop can accept a callback that provides two states:
+
+- `pressed`: Indicates whether the component is currently pressed.
+- `hovered`: Indicates whether the component is being hovered over on supported platforms.
+
+Example:
+
+```jsx
+<Pressable
+  style={({ pressed }) => ({
+    backgroundColor: pressed ? 'gray' : 'blue',
+    padding: 10
+  })}
+>
+  <Text>Press Me!</Text>
+</Pressable>
+```
+
+## 6. ScrollView
+
+- `ScrollView` is used to make content scrollable.
+- By default, a `View` component does not provide scrolling functionality.
+- `ScrollView` renders all its children, so it is not recommended for very large datasets.
+
+**Important prop:**
+
+- `contentContainerStyle`: Used to style the inner content container. It supports Flexbox properties.
+
+Example:
+
+```jsx
+<ScrollView
+  contentContainerStyle={{
+    flexGrow: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  }}
+>
+  <Text>First Item</Text>
+  <Text>Second Item</Text>
+</ScrollView>
+```
+
+## 7. Button
+
+- The `Button` component is used to create basic buttons.
+- It offers limited customization compared to `Pressable`.
+
+**Important props:**
+
+- `title`: Defines the button's text.
+- `color`: Changes the button's color (platform-dependent).
+- `onPress`: Defines the action to perform when the button is pressed.
+
+Example:
+
+```jsx
+<Button
+  title="Click Me"
+  color="blue"
+  onPress={() => console.log('Button Pressed')}
+/>
+```
+
+## 8. Switch
+
+- `Switch` is used to create toggle functionality.
+- It is commonly used for enabling or disabling settings.
+
+**Important props:**
+
+- `value`: Controls whether the switch is ON or OFF.
+- `onValueChange`: Callback triggered when the switch value changes.
+- `trackColor`: Changes the color of the switch track.
+- `thumbColor`: Changes the color of the circular toggle button.
+
+Example:
+
+```jsx
+<Switch
+  value={isEnabled}
+  onValueChange={setIsEnabled}
+  trackColor={{
+    false: 'gray',
+    true: 'green'
+  }}
+  thumbColor="white"
+/>
+```
+
+## 9. FlatList
+
+- `FlatList` is used to render lists efficiently.
+- It supports optimized rendering through virtualization.
+- Unlike `ScrollView`, it does not need to render every item at once.
+- It also acts as a scrollable container.
+
+**Important props:**
+
+1. `data`: Contains the array of data to be displayed.
+2. `keyExtractor`: Provides a unique key for each item.
+3. `renderItem`: Defines how each item should be rendered.
+4. `contentContainerStyle`: Controls the styling of the list's inner container.
+5. `ItemSeparatorComponent`: Used to add separators between list items.
+6. `horizontal`: Arranges list items horizontally instead of vertically.
+
+Example:
+
+```jsx
+<FlatList
+  data={USERS}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => (
+    <Text>{item.name}</Text>
+  )}
+  ItemSeparatorComponent={() => <View style={{ height: 1, backgroundColor: 'gray' }} />}
+  contentContainerStyle={{ padding: 10 }}
+/>
+```
+
+Horizontal list:
+
+```jsx
+<FlatList
+  data={USERS}
+  horizontal
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => (
+    <Text>{item.name}</Text>
+  )}
+/>
+```
+
+## 10. KeyboardAvoidingView
+
+- `KeyboardAvoidingView` is used to prevent the keyboard from covering input fields and other UI elements.
+- It adjusts the layout when the keyboard appears.
+
+**Important prop:**
+
+- `behavior`: Defines how the component should adjust when the keyboard appears.
+
+It commonly takes three values:
+
+1. `height`
+2. `position`
+3. `padding`
+
+Example:
+
+```jsx
+<KeyboardAvoidingView behavior="padding">
+  <TextInput placeholder="Enter your name" />
+</KeyboardAvoidingView>
+```
+
+## 11. Platform
+
+- `Platform` is an API provided by React Native.
+- It helps identify which operating system the application is running on.
+
+It can identify platforms such as:
+- Android
+- iOS
+- Web
+
+Example:
+
+```jsx
+import { Platform } from 'react-native';
+
+console.log(Platform.OS);
+```
+
+It returns the platform name, such as `android` or `ios`.
+
+---
+
+# Class 5: Safe Areas, Status Bar & Styling
+
+## 1. Status Bar and Navigation Bar
+
+- **Status Bar:** The top bar of a mobile screen that displays information such as battery percentage, network connectivity and time.
+- **Navigation Bar:** The bottom system navigation area used for navigating the device.
+
+**Usable screen height:**
+
+Usable Screen Height = Total Screen Height − (Status Bar Height + Navigation Bar Height)
+
+## 2. SafeAreaView
+
+- `SafeAreaView` helps prevent application content from overlapping with system UI elements such as notches, status bars and screen edges.
+- React Native's built-in `SafeAreaView` has limitations, particularly on Android.
+- Therefore, we commonly use the `react-native-safe-area-context` package.
+
+Installation:
+
+```bash
+npx expo install react-native-safe-area-context
+```
+
+Example:
+
+```jsx
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text } from 'react-native';
+
+function UnsafeScreen() {
+  return (
+    <SafeAreaView style={{ flex: 1 }}>
+      <Text>This is my mobile number</Text>
+    </SafeAreaView>
+  );
 }
+
 const Index = () => {
+  return <UnsafeScreen />;
+};
+
+export default Index;
+```
+
+**Important:** Just like web development, we can create separate components and reuse them inside other components.
+
+### Edges Prop
+
+- The `edges` prop specifies which sides of the screen should respect safe-area insets.
+- It accepts an array containing directions.
+
+Available directions:
+- `top`
+- `bottom`
+- `left`
+- `right`
+
+Example:
+
+```jsx
+<SafeAreaView edges={['bottom', 'left']}>
+  <Text>Hello World</Text>
+</SafeAreaView>
+```
+
+## 3. useSafeAreaInsets Hook
+
+- If we don't want to use the `SafeAreaView` component, we can use the `useSafeAreaInsets()` hook.
+- This hook returns the safe-area inset values for all four directions.
+
+The returned values are:
+- `top`
+- `bottom`
+- `left`
+- `right`
+
+Example:
+
+```jsx
+import { View, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const HomeScreen = () => {
+  const insets = useSafeAreaInsets();
+
   return (
-    <>
-     <UnsafeScreen/>
-    </>
-  )
-}
-
-export default Index
-
- - Like in web here also we can create a component and use it in another component 
-
-- SafeAreaView have a prop known as <b>edges<b> this basically help us to figure out from what direction (top ,bottom,left,right ) we want this safe area 
-    <b>edges<b> prop basically takes an array  <SafeAreaView edges={["bottom","left"]}> that have directions 
-
-- In case u dont want to use SafeAreaView component we can basically use a hook known as <b>useSafeAreaInsets<b>
-
-    useSafeAreaInsets() -: This hook gives read only value ..
-   if you will console you will see it have four values the four direction ["bottom","top","left","right"]
-
-    const insets=useSafeAreaInsets()
-  return (
-    <View style={{
-      paddingTop:insets.top,
-      paddingBottom:insets.bottom,
-      paddingLeft:insets.left
-    }}>
-      <Text>first</Text>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom,
+        paddingLeft: insets.left,
+        paddingRight: insets.right
+      }}
+    >
+      <Text>First</Text>
     </View>
-  )
-  Here also flex act as flexbox .. here we can make flex:1 for column flex
+  );
+};
 
-  *** This safe area insets runs asynchronously
+export default HomeScreen;
+```
 
- --- so to show everything without delay we use <b>initial window matrix<b>
- If you console this we get same "left","right","bottom","top".
+**Important points:**
 
- - Status Bar -: This component basically helps to show status bar
-    It has a prop known as <b>barStyle<b>
-    <StatusBar barStyle={'dark-content'}/>
+- `useSafeAreaInsets()` is a hook.
+- It provides read-only inset values.
+- The values can be used to dynamically adjust padding and margins.
+- Insets may update asynchronously when the window or device configuration changes.
 
---- We dont place this StyleSheet object inside export default because everytime the style will change the component re renders so to avoid so many re renders we do this 
+### Initial Window Metrics
 
--- const isActive=true;
-  return (
-    <View style={[styles.button,isActive && styles.activeButton]}>
-      <Text>first</Text>
-    </View>
-  ) 
-} 
-This is how we basically deal with conditional css
+- To avoid an initial layout delay or jump when safe-area values are loaded, we can use `initialWindowMetrics`.
+- It provides the initial safe-area inset values.
 
--- The other way to do this is using <b>StyleSheet.compose<b>
-    const buttonStyle=StyleSheet.compose(
+Example:
+
+```jsx
+import {
+  SafeAreaProvider,
+  initialWindowMetrics
+} from 'react-native-safe-area-context';
+
+<SafeAreaProvider initialMetrics={initialWindowMetrics}>
+  <App />
+</SafeAreaProvider>
+```
+
+## 4. StatusBar Component
+
+- The `StatusBar` component is used to customize the appearance of the device's status bar.
+
+**Important prop:**
+
+- `barStyle`: Controls the color scheme of the status bar content.
+
+It supports:
+- `dark-content`
+- `light-content`
+- `default`
+
+Example:
+
+```jsx
+import { StatusBar } from 'react-native';
+
+<StatusBar barStyle="dark-content" />
+```
+
+## 5. Conditional Styling
+
+- We can apply styles conditionally based on a variable or state.
+- One way to achieve this is by using an array of styles.
+
+Example:
+
+```jsx
+const isActive = true;
+
+return (
+  <View style={[
     styles.button,
-    isActive?styles.activeButton:null
+    isActive && styles.activeButton
+  ]}>
+    <Text>First</Text>
+  </View>
+);
+```
 
-  )
-  It takes two variables (always) and now below in code we can directly use this css
+Here:
+- `styles.button` is always applied.
+- `styles.activeButton` is applied only when `isActive` is true.
 
-- Flatten -: When you have arrays of styles and you want to convert it into single object of style 
+## 6. StyleSheet.compose()
 
+- `StyleSheet.compose()` combines two styles into a single style.
+- It accepts two arguments.
 
-import { StyleSheet, Text, View } from 'react-native'
+Example:
 
-const styleA=StyleSheet.create({
-  text:{
-    color:'red',
-    fontSize:16
+```jsx
+const buttonStyle = StyleSheet.compose(
+  styles.button,
+  isActive ? styles.activeButton : null
+);
+```
+
+Now we can directly use the combined style:
+
+```jsx
+<View style={buttonStyle}>
+  <Text>First</Text>
+</View>
+```
+
+## 7. StyleSheet.flatten()
+
+- `StyleSheet.flatten()` converts an array of styles into a single style object.
+- It is useful when we want to combine multiple styles and access their properties as one object.
+
+Example:
+
+```jsx
+import { StyleSheet, Text, View } from 'react-native';
+
+const styleA = StyleSheet.create({
+  text: {
+    color: 'red',
+    fontSize: 16
   }
-})
-const styleB=StyleSheet.create({
-  text:{
-    fontSize:24,
-    fontWeight:"bold"
-  }
-})
+});
 
-const flat =StyleSheet.flatten([
-  styleA.text,styleB.text
-])
+const styleB = StyleSheet.create({
+  text: {
+    fontSize: 24,
+    fontWeight: 'bold'
+  }
+});
+
+const flat = StyleSheet.flatten([
+  styleA.text,
+  styleB.text
+]);
+
 const HomeScreen = () => {
   return (
-    // @ts-ignore
-    <View style={flat}>
-      <Text style={styleA.text}>first</Text>
+    <View>
+      <Text style={flat}>First</Text>
     </View>
-  )
-}
+  );
+};
 
--- Make use of @ts-ignore in comment to get rid of typescript error 
+export default HomeScreen;
+```
 
-### For dimensions we have a hook called <b>useWindowDimensions <b>
-    It gives height and width
+**Important:** When multiple styles contain the same property, the later style takes precedence.
 
---- useColorScheme hook -: 
-  on console.log(useColorScheme()) basically gives the default theme 
-  It have two values either light or dark
+### @ts-ignore
+
+- `@ts-ignore` is a TypeScript directive.
+- It tells TypeScript to ignore the error on the following line.
+
+Example:
+
+```tsx
+// @ts-ignore
+<View style={flat}>
+  <Text>First</Text>
+</View>
+```
+
+Use it carefully because it can hide genuine TypeScript errors.
+
+## 8. useWindowDimensions Hook
+
+- `useWindowDimensions()` is a React Native hook.
+- It provides the current window's height and width.
+- It automatically updates when the window dimensions change, such as during orientation changes.
+
+Example:
+
+```jsx
+import { useWindowDimensions, View, Text } from 'react-native';
+
+const HomeScreen = () => {
+  const { width, height } = useWindowDimensions();
+
+  return (
+    <View>
+      <Text>Width: {width}</Text>
+      <Text>Height: {height}</Text>
+    </View>
+  );
+};
+```
+
+## 9. useColorScheme Hook
+
+- `useColorScheme()` is used to detect the device's current color scheme.
+- It helps us implement light and dark themes in our application.
+
+It generally returns:
+- `light`
+- `dark`
+- `null` (when unavailable)
+
+Example:
+
+```jsx
+import { useColorScheme } from 'react-native';
+
+const HomeScreen = () => {
+  const theme = useColorScheme();
+
+  console.log(theme);
+
+  return null;
+};
+```
+
+**Use case:** Based on the returned value, we can conditionally apply light or dark theme styles to our application.
+
+Example:
+
+```jsx
+const theme = useColorScheme();
+
+const backgroundColor =
+  theme === 'dark' ? '#000000' : '#FFFFFF';
+```
+
+---
+
+# Quick Revision – Important Components & Hooks
+
+| Component / Hook | Purpose |
+|---|---|
+| View | Container for UI elements |
+| Text | Displays text |
+| Image | Displays images |
+| TextInput | Accepts user input |
+| Pressable | Creates interactive elements |
+| ScrollView | Makes content scrollable |
+| Button | Creates basic buttons |
+| Switch | Creates toggle functionality |
+| FlatList | Optimized list rendering |
+| KeyboardAvoidingView | Adjusts UI when keyboard appears |
+| Platform | Identifies the operating system |
+| SafeAreaView | Handles safe screen boundaries |
+| useSafeAreaInsets | Gets safe-area inset values |
+| StatusBar | Customizes the status bar |
+| useWindowDimensions | Gets window width and height |
+| useColorScheme | Detects light/dark theme |
+| StyleSheet.compose | Combines two styles |
+| StyleSheet.flatten | Flattens multiple styles |
+
+**End of Class 5 Notes**
