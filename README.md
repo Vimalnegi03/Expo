@@ -1394,6 +1394,8 @@ Static API: Configure navigation using an object.
 
 Dynamic API: Configure navigation using JSX.
 
+
+```
 function FirstScreen(){
   return(
      <DynamicStackNavigator/>
@@ -1404,12 +1406,14 @@ function FirstScreen(){
     title:"My home page"
 }}/>
 
+```
 1. Changing the Screen Title Using Dynamic Stack
 
 We can change the title of a screen using the options property inside Stack.Screen.
 
 Example:
 
+```
 <Stack.Screen
   name="Home"
   component={HomeScreen}
@@ -1417,6 +1421,7 @@ Example:
     title: 'My Home Page',
   }}
 />
+```
 
 The title displayed in the navigation header will be My Home Page.
 
@@ -1434,17 +1439,24 @@ Bottom Tab Navigation: Tabs are displayed at the bottom of the screen.
 
 Top Tab Navigation: Tabs are displayed at the top of the screen.
 
+```
 <AsyncImageGroup query={["React Native bottom tab navigation home profile mobile app example","React Native top tab navigation material top tabs mobile app example"]} aspectRatio="5:4" layout="carousel"/>
+```
 
 3. Bottom Tab Navigation
 
 To use Bottom Tab Navigation, install the following package:
 
+
+```
 npm install @react-navigation/bottom-tabs
+```
 
 For Expo projects, the recommended installation command is:
 
+```
 npx expo install @react-navigation/bottom-tabs
+```
 
 4. Static Tab Navigation
 
@@ -1452,6 +1464,7 @@ In the Static API, we define the screens using a configuration object.
 
 Example:
 
+```
 import * as React from 'react';
 import { Text, View } from 'react-native';
 
@@ -1521,6 +1534,7 @@ export default function App() {
   return <Navigation />;
 }
 
+```
 Explanation
 
 createBottomTabNavigator() creates a bottom tab navigator.
@@ -1539,6 +1553,7 @@ In the Dynamic API, we define screens using JSX components inside Tab.Navigator.
 
 Example:
 
+```
 import * as React from 'react';
 import { Text, View } from 'react-native';
 
@@ -1614,6 +1629,7 @@ export default function DynamicTabNavigator() {
     </NavigationContainer>
   );
 }
+```
 
 Explanation
 
@@ -1625,18 +1641,22 @@ Creates a bottom tab navigator.
 
 B. Tab.Navigator
 
+```
 <Tab.Navigator>
   {/* Screens */}
 </Tab.Navigator>
+```
 
 Acts as the parent container for all tab screens.
 
 C. Tab.Screen
 
+```
 <Tab.Screen
   name="Home"
   component={HomeScreen}
 />
+```
 
 Defines an individual tab screen.
 
@@ -1654,6 +1674,7 @@ We can use initialRouteName to specify which tab should be selected initially.
 
 Example:
 
+```
 <Tab.Navigator initialRouteName="Search">
   <Tab.Screen
     name="Home"
@@ -1670,6 +1691,7 @@ Example:
     component={ProfileScreen}
   />
 </Tab.Navigator>
+```
 
 Explanation:
 
@@ -1691,10 +1713,13 @@ Example: Adding Ionicons
 
 Import the Ionicons library:
 
+```
 import { Ionicons } from '@expo/vector-icons';
+```
 
 Use the tabBarIcon property inside options:
 
+```
 <Tab.Screen
   name="Home"
   component={HomeScreen}
@@ -1708,9 +1733,11 @@ Use the tabBarIcon property inside options:
     ),
   }}
 />
+```
 
 For the Profile screen:
 
+``` 
 <Tab.Screen
   name="Profile"
   component={ProfileScreen}
@@ -1724,6 +1751,7 @@ For the Profile screen:
     ),
   }}
 />
+```
 
 Explanation
 
@@ -1739,7 +1767,10 @@ use <b>npx expo install @expo/vector-icons<b>
 
 ### Drawer Navigation
 
-<b>npm install @react-navigation/drawer<b> use this command
+ ```
+ <b>npm install @react-navigation/drawer<b>
+ ```
+  use this command
 
 ``` import * as React from 'react';
 import { Text, View } from 'react-native';
@@ -1792,4 +1823,5 @@ const Navigation = createStaticNavigation(MyDrawer);
 
 export default function App() {
   return <Navigation />;
-} ```
+}
+ ```
